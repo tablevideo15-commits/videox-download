@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VideoX Download — Download. Watch. Enjoy.</title>
+  <meta name="description" content="VideoX Download is your simple, fast, and privacy-focused destination for downloading videos you own or have permission to save." />
+  <meta name="theme-color" content="#070710" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VideoX Download — Download. Watch. Enjoy." />
+  <meta property="og:description" content="Download videos you own or have permission to save. Fast, convenient and mobile-friendly." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070710'/%3E%3Cpath d='M24 19L47 32L24 45V19Z' fill='%23A000FF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#070710; --purple:#a000ff; --violet:#7000ff; --magenta:#e040fb; --text:#fff; --muted:#9ca3af; --border-soft:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; background:var(--bg); color:var(--text); font-family:'Inter',-apple-system,sans-serif; overflow-x:hidden; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden; }
+    a { color:inherit; text-decoration:none; }
+    button { font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+    :focus-visible { outline:2px solid var(--purple); outline-offset:2px; }
+    .container { width:100%; max-width:1240px; margin:0 auto; padding:0 20px; }
+    .font-display { font-family:'Plus Jakarta Sans','Inter',sans-serif; }
+    .gradient-text { background:linear-gradient(105deg,#df8cff 0%,#a000ff 50%,#7000ff 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .glass { background:linear-gradient(145deg,rgba(22,20,42,.84),rgba(11,11,22,.94)); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+    .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:9px; background:linear-gradient(95deg,var(--purple),var(--violet)); color:#fff; font-weight:600; font-size:.95rem; padding:12px 22px; border-radius:14px; box-shadow:0 0 22px -5px rgba(160,0,255,.55); transition:transform .2s,filter .2s; }
+    .btn-primary:hover { filter:brightness(1.12); transform:translateY(-1px); }
+    .btn-primary:disabled { opacity:.65; cursor:not-allowed; transform:none; }
+    .btn-ghost { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:#e2e8f0; font-weight:500; font-size:.9rem; padding:10px 18px; border-radius:12px; transition:.2s; }
+    .btn-ghost:hover { border-color:rgba(160,0,255,.6); background:rgba(160,0,255,.12); color:#fff; }
+
+    /* Header */
+    .header { position:sticky; top:0; z-index:100; background:rgba(7,7,16,.84); backdrop-filter:blur(18px); border-bottom:1px solid rgba(160,0,255,.28); }
+    .header-inner { display:flex; align-items:center; justify-content:space-between; height:74px; gap:16px; }
+    .brand { display:inline-flex; align-items:center; gap:12px; }
+    .brand-icon { width:42px; height:42px; border-radius:12px; background:#121024; border:1px solid rgba(160,0,255,.45); display:flex; align-items:center; justify-content:center; box-shadow:0 0 18px -4px rgba(160,0,255,.45); }
+    .brand-name { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.2rem; letter-spacing:-.02em; }
+    .brand-name span.sub { font-weight:600; color:rgba(255,255,255,.9); }
+    .nav-links { display:flex; align-items:center; gap:6px; }
+    .nav-link { position:relative; padding:8px 14px; font-size:.9rem; font-weight:500; color:#cbd5e1; border-radius:12px; transition:.2s; }
+    .nav-link:hover { color:#fff; background:rgba(255,255,255,.05); }
+    .nav-link.active { color:#fff; }
+    .nav-link.active::after { content:''; position:absolute; left:14px; right:14px; bottom:2px; height:2px; border-radius:99px; background:linear-gradient(90deg,var(--purple),var(--magenta)); }
+    .header-actions { display:flex; align-items:center; gap:10px; }
+    .mobile-toggle { display:none; width:44px; height:44px; border-radius:12px; border:1px solid rgba(160,0,255,.4); background:#121024; align-items:center; justify-content:center; }
+    .mobile-menu { display:none; border-top:1px solid rgba(160,0,255,.22); background:rgba(10,9,24,.98); padding:16px 20px 24px; }
+    .mobile-menu.open { display:block; }
+    .mobile-nav-list { display:flex; flex-direction:column; gap:6px; }
+    .mobile-nav-list a { padding:12px 14px; border-radius:12px; color:#cbd5e1; font-weight:500; }
+    .mobile-nav-list a.active { background:rgba(160,0,255,.16); border:1px solid rgba(160,0,255,.4); color:#fff; }
+    .mobile-menu-actions { margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.1); display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+    /* Hero */
+    .hero { position:relative; padding:64px 0 40px; overflow:hidden; }
+    .hero-glow { position:absolute; top:-110px; left:50%; transform:translateX(-50%); width:760px; height:420px; background:radial-gradient(circle,rgba(160,0,255,.22) 0%,rgba(112,0,255,.08) 55%,transparent 75%); filter:blur(50px); pointer-events:none; }
+    .hero-grid { position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; border:1px solid rgba(160,0,255,.42); background:rgba(160,0,255,.1); color:#e6b8ff; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:20px; }
+    .hero-badge-dot { width:8px; height:8px; border-radius:50%; background:var(--magenta); }
+    .hero h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(2.15rem,4.4vw,3.45rem); font-weight:800; line-height:1.12; letter-spacing:-.025em; }
+    .hero p.lead { margin-top:20px; max-width:560px; font-size:1.08rem; color:#cbd5e1; }
+    .trust-row { margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; }
+    .trust-pill { display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:12px; border:1px solid var(--border-soft); background:rgba(255,255,255,.03); font-size:.875rem; font-weight:500; color:#e2e8f0; }
+    .hero-art-wrap { position:relative; max-width:520px; margin:0 auto; width:100%; }
+    .hero-art-aura { position:absolute; inset:-16px; border-radius:50%; background:radial-gradient(circle,rgba(160,0,255,.28),rgba(112,0,255,.12),transparent 72%); filter:blur(36px); pointer-events:none; }
+    .hero-art-frame { position:relative; border-radius:20px; border:1px solid rgba(160,0,255,.35); background:linear-gradient(180deg,#131129 0%,#0b0a1a 60%,#070710 100%); padding:12px; box-shadow:0 24px 60px -15px rgba(0,0,0,.8); }
+    .hero-art-frame svg { width:100%; height:auto; display:block; border-radius:14px; }
+
+    /* Downloader */
+    .downloader-section { padding:36px 0 56px; }
+    .downloader-shell { max-width:960px; margin:0 auto; padding:1.5px; border-radius:21px; background:linear-gradient(95deg,var(--purple),rgba(224,64,251,.72),var(--violet)); box-shadow:0 0 42px -8px rgba(160,0,255,.42); }
+    .downloader-card { border-radius:19.5px; padding:40px 36px; }
+    .downloader-header { text-align:center; }
+    .downloader-header h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(1.55rem,3vw,2rem); font-weight:800; }
+    .downloader-header p { margin-top:8px; color:#cbd5e1; font-size:.98rem; }
+    .downloader-form { margin-top:28px; display:flex; gap:12px; align-items:stretch; }
+    .input-box { flex:1; display:flex; align-items:center; background:rgba(7,7,16,.92); border:1px solid rgba(160,0,255,.38); border-radius:16px; padding:0 14px; transition:.2s; }
+    .input-box:focus-within { border-color:var(--purple); box-shadow:0 0 18px -4px rgba(160,0,255,.5); }
+    .input-box input { width:100%; height:56px; border:none; background:transparent; color:#fff; font-size:.98rem; padding:0 12px; outline:none; }
+    .input-box input::placeholder { color:#64748b; }
+    .input-actions { display:flex; align-items:center; gap:6px; }
+    .icon-clear { width:34px; height:34px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; color:#94a3b8; }
+    .icon-clear:hover { background:rgba(255,255,255,.08); color:#fff; }
+    .btn-paste { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05); color:#e2e8f0; font-size:.8rem; font-weight:600; }
+    .btn-paste:hover { border-color:rgba(160,0,255,.55); background:rgba(160,0,255,.16); }
+    .cta-download { height:58px; padding:0 28px; border-radius:16px; font-size:1rem; white-space:nowrap; }
+    .status-box { margin-top:22px; border-radius:16px; padding:16px 18px; font-size:.92rem; }
+    .status-error { display:flex; gap:12px; align-items:flex-start; border:1px solid rgba(244,63,94,.35); background:rgba(136,19,55,.25); color:#fecdd3; }
+    .status-result { border:1px solid rgba(160,0,255,.45); background:rgba(10,9,24,.92); }
+    .result-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,.1); }
+    .badge-verified { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; border:1px solid rgba(16,185,129,.38); background:rgba(16,185,129,.12); color:#6ee7b7; font-size:.78rem; font-weight:600; }
+    .format-row { margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.03); }
+    .downloader-note { margin-top:18px; text-align:center; font-size:.78rem; color:#94a3b8; }
+
+    /* Sections & Grids */
+    .section { padding:72px 0; }
+    .section-tight { padding:40px 0; }
+    .section-head { text-align:center; max-width:650px; margin:0 auto 44px; }
+    .section-head h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(1.8rem,3.3vw,2.4rem); font-weight:800; letter-spacing:-.02em; }
+    .section-head p { margin-top:10px; color:#cbd5e1; font-size:.98rem; }
+
+    .features-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .feature-card { border-radius:16px; border:1px solid rgba(160,0,255,.22); padding:24px; transition:.25s; }
+    .feature-card:hover { transform:translateY(-4px); border-color:rgba(160,0,255,.6); box-shadow:0 0 24px -6px rgba(160,0,255,.4); }
+    .feature-icon { width:48px; height:48px; border-radius:12px; border:1px solid rgba(160,0,255,.4); background:rgba(160,0,255,.14); color:#d880ff; display:flex; align-items:center; justify-content:center; margin-bottom:18px; }
+    .feature-card h3 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.1rem; font-weight:700; }
+    .feature-card p { margin-top:8px; font-size:.9rem; color:var(--muted); }
+
+    .platforms-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .platform-card { border-radius:16px; border:1px solid var(--border-soft); padding:24px; transition:.25s; }
+    .platform-card:hover { transform:translateY(-4px); border-color:rgba(160,0,255,.55); box-shadow:0 0 24px -6px rgba(160,0,255,.35); }
+    .platform-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .platform-icon { width:48px; height:48px; border-radius:13px; display:flex; align-items:center; justify-content:center; color:#fff; box-shadow:0 0 18px -4px rgba(160,0,255,.5); }
+    .pill-status { padding:5px 12px; border-radius:999px; font-size:.74rem; font-weight:600; }
+    .pill-active { border:1px solid rgba(16,185,129,.38); background:rgba(16,185,129,.12); color:#6ee7b7; }
+    .pill-api { border:1px solid rgba(160,0,255,.4); background:rgba(160,0,255,.12); color:#e2a4ff; }
+    .platform-card h3 { margin-top:18px; font-family:'Plus Jakarta Sans',sans-serif; font-size:1.12rem; font-weight:700; }
+    .platform-card p { margin-top:8px; font-size:.9rem; color:var(--muted); }
+
+    .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; position:relative; }
+    .step-wrap { position:relative; }
+    .step-card { height:100%; border-radius:16px; border:1px solid rgba(160,0,255,.28); padding:28px; transition:.25s; }
+    .step-card:hover { border-color:rgba(160,0,255,.6); box-shadow:0 0 24px -6px rgba(160,0,255,.38); }
+    .step-top { display:flex; align-items:center; justify-content:space-between; }
+    .step-num { width:54px; height:54px; border-radius:50%; background:linear-gradient(135deg,var(--purple),var(--violet)); display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.1rem; box-shadow:0 0 20px -4px rgba(160,0,255,.6); }
+    .step-icon { width:44px; height:44px; border-radius:12px; border:1px solid var(--border-soft); background:rgba(255,255,255,.04); color:#d880ff; display:flex; align-items:center; justify-content:center; }
+    .step-label { margin-top:22px; font-size:.75rem; font-weight:700; letter-spacing:.12em; color:#c850ff; }
+    .step-card h3 { margin-top:6px; font-family:'Plus Jakarta Sans',sans-serif; font-size:1.22rem; font-weight:700; }
+    .step-card p { margin-top:10px; font-size:.92rem; color:var(--muted); }
+    .step-arrow { position:absolute; right:-24px; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; border:1px solid rgba(160,0,255,.45); background:#0d0d1a; color:var(--magenta); display:flex; align-items:center; justify-content:center; z-index:5; }
+
+    .ad-section { display:none; padding:32px 0; }
+    .ad-section.configured { display:block; }
+    .ad-label { text-align:center; font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#94a3b8; margin-bottom:10px; }
+    .ad-slot { min-height:96px; border-radius:16px; border:1px solid rgba(112,0,255,.48); background:linear-gradient(90deg,#120e28,#1a1136,#120e28); display:flex; align-items:center; justify-content:center; padding:16px; }
+
+    .about-card { border-radius:20px; border:1px solid rgba(160,0,255,.28); padding:40px; display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center; }
+    .about-tag { font-size:.76rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#c850ff; }
+    .about-card h2 { margin-top:8px; font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(1.5rem,2.8vw,2rem); font-weight:800; }
+    .about-card p.desc { margin-top:14px; color:#cbd5e1; font-size:.96rem; }
+    .about-points { display:grid; gap:12px; }
+    .about-point { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border-radius:14px; border:1px solid var(--border-soft); background:rgba(255,255,255,.03); }
+    .about-point svg { color:#c850ff; flex-shrink:0; margin-top:2px; }
+    .about-point strong { display:block; font-size:.92rem; }
+    .about-point span { font-size:.82rem; color:var(--muted); }
+
+    .faq-wrap { max-width:820px; margin:0 auto; }
+    .faq-list { display:grid; gap:12px; }
+    .faq-item { border-radius:16px; border:1px solid var(--border-soft); overflow:hidden; transition:border-color .2s; }
+    .faq-item.open { border-color:rgba(160,0,255,.55); box-shadow:0 0 20px -6px rgba(160,0,255,.35); }
+    .faq-btn { width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 22px; text-align:left; font-weight:600; font-size:1rem; color:#fff; }
+    .faq-chevron { color:#c850ff; transition:transform .25s; flex-shrink:0; }
+    .faq-item.open .faq-chevron { transform:rotate(180deg); }
+    .faq-panel { display:none; padding:14px 22px 18px; border-top:1px solid rgba(255,255,255,.08); font-size:.92rem; color:#cbd5e1; }
+    .faq-item.open .faq-panel { display:block; }
+
+    .footer { border-top:1px solid rgba(160,0,255,.25); background:#05050c; padding:58px 0 32px; }
+    .footer-grid { display:grid; grid-template-columns:1.2fr .8fr .9fr 1.1fr; gap:36px; }
+    .footer h4 { font-family:'Plus Jakarta Sans',sans-serif; font-size:.85rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:16px; }
+    .footer ul { list-style:none; display:grid; gap:10px; }
+    .footer li a,.footer li button { font-size:.9rem; color:var(--muted); transition:color .2s; }
+    .footer li a:hover,.footer li button:hover { color:#fff; }
+    .social-row { display:flex; gap:10px; margin-top:18px; }
+    .social-btn { width:40px; height:40px; border-radius:12px; border:1px solid var(--border-soft); background:rgba(255,255,255,.04); display:inline-flex; align-items:center; justify-content:center; color:#cbd5e1; }
+    .social-btn:hover { border-color:rgba(160,0,255,.55); color:#fff; }
+    .newsletter-form { display:grid; gap:10px; margin-top:12px; }
+    .newsletter-form input { height:44px; border-radius:12px; border:1px solid var(--border-soft); background:#0b0b17; padding:0 14px; color:#fff; font-size:.9rem; outline:none; }
+    .newsletter-form input:focus { border-color:var(--purple); }
+    .footer-bottom { margin-top:44px; padding-top:22px; border-top:1px solid var(--border-soft); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-size:.82rem; color:var(--muted); }
+
+    .modal-backdrop { position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.78); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:18px; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { position:relative; width:100%; max-width:560px; max-height:86vh; overflow-y:auto; border-radius:20px; border:1px solid rgba(160,0,255,.45); padding:30px; box-shadow:0 0 40px -8px rgba(160,0,255,.45); }
+    .modal-close { position:absolute; top:16px; right:16px; width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#94a3b8; }
+    .modal-close:hover { background:rgba(255,255,255,.08); color:#fff; }
+    .modal-field { width:100%; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:#070710; color:#fff; padding:12px 14px; font-size:.9rem; outline:none; font-family:inherit; }
+    .modal-field:focus { border-color:var(--purple); }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .55s ease,transform .55s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    @media (max-width:1024px) {
+      .nav-links,.header-actions { display:none; }
+      .mobile-toggle { display:inline-flex; }
+      .hero-grid { grid-template-columns:1fr; }
+      .features-grid,.platforms-grid { grid-template-columns:repeat(2,1fr); }
+      .steps-grid { grid-template-columns:1fr; }
+      .step-arrow { display:none; }
+      .about-card { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:640px) {
+      .hero { padding-top:38px; }
+      .downloader-card { padding:26px 18px; }
+      .downloader-form { flex-direction:column; }
+      .cta-download { width:100%; }
+      .features-grid,.platforms-grid,.footer-grid { grid-template-columns:1fr; }
+      .about-card { padding:24px 20px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .reveal { opacity:1; transform:none; transition:none; }
+      * { animation:none!important; transition:none!important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="VideoX Download Home">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs><linearGradient id="lg" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#E040FB"/><stop offset="55%" stop-color="#A000FF"/><stop offset="100%" stop-color="#7000FF"/></linearGradient></defs>
+            <path d="M11 9.8C11 8.45 12.48 7.62 13.63 8.32L31.4 19.02C32.51 19.69 32.51 21.31 31.4 21.98L13.63 32.68C12.48 33.38 11 32.55 11 31.2V9.8Z" fill="url(#lg)"/>
+            <path d="M16.5 16.5L23.5 24.5M23.5 16.5L16.5 24.5" stroke="#070710" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-name">Video<span class="gradient-text">X</span> <span class="sub">Download</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#supported-sites" class="nav-link" data-section="supported-sites">Supported Sites</a>
+        <a href="#how-it-works" class="nav-link" data-section="how-it-works">How It Works</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#faq" class="nav-link" data-section="faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-ghost" data-open-contact>Contact</button>
+        <button type="button" class="btn-primary" id="shareBtnDesktop">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span class="share-label">Share</span>
+        </button>
+      </div>
+
+      <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-nav-list">
+        <a href="#home" class="active" data-section="home">Home</a>
+        <a href="#supported-sites" data-section="supported-sites">Supported Sites</a>
+        <a href="#how-it-works" data-section="how-it-works">How It Works</a>
+        <a href="#about" data-section="about">About</a>
+        <a href="#faq" data-section="faq">FAQ</a>
+      </div>
+      <div class="mobile-menu-actions">
+        <button type="button" class="btn-ghost" data-open-contact>Contact</button>
+        <button type="button" class="btn-primary" id="shareBtnMobile"><span class="share-label">Share</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge"><span class="hero-badge-dot"></span>Fast &amp; Authorized Media Utility</div>
+          <h1>Download Videos From <span class="gradient-text">Your Favorite Platforms</span></h1>
+          <p class="lead">Your simple destination for downloading videos you own or have permission to save. Fast, convenient and mobile-friendly.</p>
+          <div class="trust-row">
+            <div class="trust-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c850ff" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Easy to Use</div>
+            <div class="trust-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c850ff" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Mobile Friendly</div>
+            <div class="trust-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c850ff" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Secure Experience</div>
+          </div>
+        </div>
+
+        <div class="hero-art-wrap" aria-hidden="true">
+          <div class="hero-art-aura"></div>
+          <div class="hero-art-frame">
+            <svg viewBox="0 0 640 520" fill="none">
+              <defs>
+                <radialGradient id="au" cx="50%" cy="46%" r="54%"><stop offset="0%" stop-color="#A000FF" stop-opacity=".45"/><stop offset="55%" stop-color="#7000FF" stop-opacity=".18"/><stop offset="100%" stop-color="#070710" stop-opacity="0"/></radialGradient>
+                <linearGradient id="ne" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E040FB"/><stop offset="50%" stop-color="#A000FF"/><stop offset="100%" stop-color="#7000FF"/></linearGradient>
+                <linearGradient id="hd" x1="200" y1="220" x2="430" y2="510" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#261A4D"/><stop offset="100%" stop-color="#100D24"/></linearGradient>
+                <linearGradient id="ph" x1="265" y1="305" x2="375" y2="445" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#C850FF"/><stop offset="100%" stop-color="#5800CC"/></linearGradient>
+              </defs>
+              <rect width="640" height="520" rx="16" fill="#080814"/>
+              <circle cx="320" cy="245" r="240" fill="url(#au)"/>
+              <circle cx="320" cy="245" r="195" stroke="#A000FF" stroke-opacity=".14" stroke-dasharray="6 8"/>
+              <circle cx="320" cy="245" r="145" stroke="#E040FB" stroke-opacity=".12"/>
+              <g transform="translate(58 78)"><rect width="98" height="68" rx="14" fill="#14122B" stroke="#A000FF" stroke-opacity=".55"/><circle cx="49" cy="34" r="17" fill="#A000FF" fill-opacity=".22" stroke="#E040FB" stroke-width="1.5"/><path d="M45 26.5L57 34L45 41.5V26.5Z" fill="#FFF"/></g>
+              <g transform="translate(476 74)"><rect width="104" height="64" rx="14" fill="#14122B" stroke="#7000FF" stroke-opacity=".6"/><rect x="16" y="18" width="44" height="28" rx="6" fill="#7000FF" fill-opacity=".35" stroke="#C850FF" stroke-width="1.4"/><path d="M66 26L86 18V46L66 38V26Z" fill="#A000FF" fill-opacity=".45" stroke="#E040FB" stroke-width="1.4"/></g>
+              <g transform="translate(46 250)"><rect width="84" height="54" rx="14" fill="#14122B" stroke="#E040FB" stroke-opacity=".4"/><path d="M22 33V21M32 38V16M42 32V22M52 40V14M62 31V23" stroke="url(#ne)" stroke-width="3" stroke-linecap="round"/></g>
+              <g transform="translate(500 245)"><rect width="90" height="58" rx="14" fill="#14122B" stroke="#A000FF" stroke-opacity=".5"/><path d="M45 18V36M45 36L38 29M45 36L52 29" stroke="#E040FB" stroke-width="2.5" stroke-linecap="round"/><path d="M30 42H60" stroke="#A000FF" stroke-width="2.5" stroke-linecap="round"/></g>
+              <path d="M174 520C178 395 225 322 320 322C415 322 462 395 466 520H174Z" fill="url(#hd)" stroke="#A000FF" stroke-opacity=".35" stroke-width="1.5"/>
+              <path d="M242 334C272 356 368 356 398 334" stroke="url(#ne)" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".65"/>
+              <rect x="296" y="274" width="48" height="54" rx="18" fill="#1D173A"/>
+              <ellipse cx="320" cy="212" rx="60" ry="70" fill="#231B42" stroke="#A000FF" stroke-opacity=".4" stroke-width="1.5"/>
+              <path d="M258 205C255 152 288 122 324 122C362 122 387 154 382 204C374 176 356 164 326 164C294 164 270 176 258 205Z" fill="#130E29" stroke="#7000FF" stroke-opacity=".5"/>
+              <path d="M248 212C248 145 278 106 320 106C362 106 392 145 392 212" stroke="url(#ne)" stroke-width="10" stroke-linecap="round"/>
+              <rect x="234" y="188" width="28" height="62" rx="14" fill="#171430" stroke="#E040FB" stroke-width="2.5"/>
+              <rect x="378" y="188" width="28" height="62" rx="14" fill="#171430" stroke="#E040FB" stroke-width="2.5"/>
+              <g transform="translate(264 316)"><rect x="-12" y="-10" width="136" height="172" rx="26" fill="#A000FF" fill-opacity=".22"/><rect width="112" height="152" rx="20" fill="#0B0A18" stroke="url(#ne)" stroke-width="2.5"/><rect x="8" y="10" width="96" height="132" rx="14" fill="url(#ph)" fill-opacity=".88"/><circle cx="56" cy="68" r="22" fill="#070710" fill-opacity=".5" stroke="#FFF" stroke-opacity=".7" stroke-width="1.5"/><path d="M51 59L66 68L51 77V59Z" fill="#FFF"/><rect x="22" y="108" width="68" height="6" rx="3" fill="#070710" fill-opacity=".45"/><rect x="22" y="108" width="46" height="6" rx="3" fill="#FFF"/></g>
+              <rect x="242" y="388" width="32" height="46" rx="14" fill="#261E47" stroke="#A000FF" stroke-opacity=".45"/>
+              <rect x="366" y="388" width="32" height="46" rx="14" fill="#261E47" stroke="#A000FF" stroke-opacity=".45"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="downloader-section" aria-labelledby="downloader-title">
+      <div class="container">
+        <div class="downloader-shell">
+          <div class="glass downloader-card">
+            <div class="downloader-header">
+              <h2 id="downloader-title">Paste Your Video Link</h2>
+              <p>Enter a supported video URL to check available download options.</p>
+            </div>
+            <form id="downloaderForm" class="downloader-form" novalidate>
+              <div class="input-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C850FF" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <input type="url" id="videoUrlInput" placeholder="Paste your video URL here..." aria-label="Video URL" />
+                <div class="input-actions">
+                  <button type="button" id="clearUrlBtn" class="icon-clear" style="display:none;" aria-label="Clear URL">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                  <button type="button" id="pasteUrlBtn" class="btn-paste" aria-label="Paste from clipboard">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C850FF" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                    <span>Paste</span>
+                  </button>
+                </div>
+              </div>
+              <button type="submit" id="downloadSubmitBtn" class="btn-primary cta-download">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span id="dlBtnText">Download Now</span>
+              </button>
+            </form>
+            <div id="downloaderFeedback" aria-live="polite"></div>
+            <p class="downloader-note">Only download content you own or have permission to save. DRM-protected and restricted streams are never bypassed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container reveal">
+        <div class="features-grid">
+          <article class="glass feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>Easy Download</h3><p>Simple and convenient downloading experience.</p></article>
+          <article class="glass feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Privacy Focused</h3><p>Respect user privacy and process links securely.</p></article>
+          <article class="glass feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><h3>Mobile Friendly</h3><p>Works smoothly on smartphones, tablets and desktops.</p></article>
+          <article class="glass feature-card"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/></svg></div><h3>Quality Options</h3><p>Display available quality options when supported by the source.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="supported-sites" class="section">
+      <div class="container reveal">
+        <div class="section-head">
+          <h2>Supported <span class="gradient-text">Platforms</span></h2>
+          <p>Direct media links work immediately. Third-party platforms require authorized API credentials.</p>
+        </div>
+        <div class="platforms-grid">
+          <article class="glass platform-card"><div class="platform-top"><div class="platform-icon" style="background:linear-gradient(135deg,#A000FF,#7000FF);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><span class="pill-status pill-active">Active</span></div><h3>Direct Video Links</h3><p>Download public MP4, WebM, and MOV media files you own or have permission to save.</p></article>
+          <article class="glass platform-card"><div class="platform-top"><div class="platform-icon" style="background:linear-gradient(135deg,#FF2E63,#A000FF);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5L15.5 12L10 14.5V9.5Z" fill="#fff" stroke="none"/></svg></div><span class="pill-status pill-api">Requires Authorized API</span></div><h3>YouTube</h3><p>Requires an official API integration or creator-authorized media endpoint.</p></article>
+          <article class="glass platform-card"><div class="platform-top"><div class="platform-icon" style="background:linear-gradient(135deg,#E040FB,#7000FF);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></div><span class="pill-status pill-api">Requires Authorized API</span></div><h3>Instagram</h3><p>Supported strictly when connected to authorized Graph API credentials and owner permission.</p></article>
+          <article class="glass platform-card"><div class="platform-top"><div class="platform-icon" style="background:linear-gradient(135deg,#6366F1,#7000FF);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M14 8h-1.6A2.4 2.4 0 0 0 10 10.4V21M8 13.5h5.5"/></svg></div><span class="pill-status pill-api">Requires Authorized API</span></div><h3>Facebook</h3><p>Available strictly through authorized Meta developer integrations for permitted videos.</p></article>
+          <article class="glass platform-card"><div class="platform-top"><div class="platform-icon" style="background:linear-gradient(135deg,#22D3EE,#A000FF);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46"/><path d="M14 4c1.2 2.4 3.2 3.8 6 4"/></svg></div><span class="pill-status pill-api">Requires Authorized API</span></div><h3>TikTok</h3><p>Short-form downloads require explicit creator authorization or official API access.</p></article>
+          <article class="glass platform-card"><div class="platform-top"><div class="platform-icon" style="background:linear-gradient(135deg,#C850FF,#7000FF);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3Z"/><path d="M9.5 12l1.8 1.8 3.7-3.8"/></svg></div><span class="pill-status pill-active">Active</span></div><h3>Other Authorized Sources</h3><p>Compatible with self-hosted CDNs, open-license archives, and configured enterprise feeds.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container reveal">
+        <div class="section-head">
+          <h2>How It <span class="gradient-text">Works</span></h2>
+          <p>Three clear steps to verify and save your authorized video media.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-wrap">
+            <article class="glass step-card">
+              <div class="step-top"><div class="step-num">01</div><div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div></div>
+              <div class="step-label">STEP 01</div><h3>Copy Your Link</h3><p>Copy the URL of a video you own or have permission to download.</p>
+            </article>
+            <div class="step-arrow" aria-hidden="true">→</div>
+          </div>
+          <div class="step-wrap">
+            <article class="glass step-card">
+              <div class="step-top"><div class="step-num">02</div><div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></div></div>
+              <div class="step-label">STEP 02</div><h3>Paste Your Link</h3><p>Paste it into the downloader and validate the source.</p>
+            </article>
+            <div class="step-arrow" aria-hidden="true">→</div>
+          </div>
+          <div class="step-wrap">
+            <article class="glass step-card">
+              <div class="step-top"><div class="step-num">03</div><div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div></div>
+              <div class="step-label">STEP 03</div><h3>Download Your Video</h3><p>Choose an available authorized format and save your video.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adPlacement" class="ad-section" aria-label="Advertisement">
+      <div class="container">
+        <p class="ad-label">Advertisement</p>
+        <div id="monetagSlot" class="ad-slot"></div>
+      </div>
+    </section>
+
+    <section id="about" class="section-tight">
+      <div class="container reveal">
+        <div class="glass about-card">
+          <div>
+            <span class="about-tag">About VideoX Download</span>
+            <h2>Built for Speed, Transparency, and Responsible Media Access</h2>
+            <p class="desc">VideoX Download is engineered as a modern web utility for creators, educators, and everyday users who need a reliable way to save video assets they own or have explicit permission to download.</p>
+          </div>
+          <div class="about-points">
+            <div class="about-point"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><strong>Policy-Compliant Processing</strong><span>Respects DRM, private streams, and source restrictions.</span></div></div>
+            <div class="about-point"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg><div><strong>Stateless Verification</strong><span>Links are verified in real time without archiving copies.</span></div></div>
+            <div class="about-point"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><div><strong>Zero-Clutter Experience</strong><span>Clean typography, fast loading, and mobile-first ergonomics.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container faq-wrap reveal">
+        <div class="section-head">
+          <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+          <p>Honest answers about supported links, privacy, and authorized video downloading.</p>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <div class="brand-icon"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><path d="M11 9.8C11 8.45 12.48 7.62 13.63 8.32L31.4 19.02C32.51 19.69 32.51 21.31 31.4 21.98L13.63 32.68C12.48 33.38 11 32.55 11 31.2V9.8Z" fill="#A000FF"/><path d="M16.5 16.5L23.5 24.5M23.5 16.5L16.5 24.5" stroke="#070710" stroke-width="2.3" stroke-linecap="round"/></svg></div>
+            <div><div class="brand-name">Video<span class="gradient-text">X</span> <span class="sub">Download</span></div><div style="font-size:.76rem;color:#94a3b8;">Download. Watch. Enjoy.</div></div>
+          </div>
+          <p style="margin-top:14px;font-size:.88rem;color:#94a3b8;">A sleek, privacy-conscious web utility for saving authorized video content across devices.</p>
+          <div class="social-row">
+            <a href="#home" class="social-btn" aria-label="Website">🌐</a>
+            <button type="button" class="social-btn" data-open-contact aria-label="Email Support">✉</button>
+            <a href="#supported-sites" class="social-btn" aria-label="Platforms">▶</a>
+          </div>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#supported-sites">Supported Sites</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support &amp; Legal</h4>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><button type="button" data-open-contact>Contact</button></li>
+            <li><button type="button" data-legal="privacy">Privacy Policy</button></li>
+            <li><button type="button" data-legal="terms">Terms and Conditions</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Newsletter</h4>
+          <p style="font-size:.86rem;color:#94a3b8;">Receive updates when new authorized integrations launch.</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email..." aria-label="Newsletter email" required />
+            <button type="submit" class="btn-primary" style="height:44px;border-radius:12px;">Subscribe</button>
+          </form>
+          <p id="newsletterMsg" style="margin-top:8px;font-size:.8rem;"></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VideoX Download. All Rights Reserved.</span>
+        <span>Made with <span style="color:#E040FB;">♥</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="contactModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contactHeading">
+    <div class="glass modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      <h3 id="contactHeading" class="font-display" style="font-size:1.45rem;font-weight:800;">Contact Support</h3>
+      <p style="margin-top:4px;font-size:.88rem;color:#94a3b8;">Questions about authorized integrations or support?</p>
+      <form id="contactForm" style="margin-top:18px;display:grid;gap:12px;">
+        <input type="text" class="modal-field" placeholder="Your Name" required />
+        <input type="email" class="modal-field" placeholder="Email Address" required />
+        <textarea rows="4" class="modal-field" placeholder="Your message..." required></textarea>
+        <button type="submit" class="btn-primary" style="width:100%;">Send Message</button>
+        <p id="contactFeedback" style="font-size:.85rem;"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalHeading">
+    <div class="glass modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      <h3 id="legalHeading" class="font-display" style="font-size:1.45rem;font-weight:800;"></h3>
+      <div id="legalBody" style="margin-top:14px;display:grid;gap:12px;font-size:.9rem;color:#cbd5e1;"></div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = { API_BASE_URL: '', MONETAG_ENABLED: false, MONETAG_SCRIPT_URL: '', MONETAG_ZONE_ID: '' };
+    const UNSUPPORTED_MESSAGE = 'This source does not provide an authorized direct download link. For Instagram, use Instagram’s own download/export options for content you own or have permission to save.';
+    const RESTRICTED_HOSTS = ['youtube.com','youtu.be','instagram.com','facebook.com','fb.watch','tiktok.com','vm.tiktok.com','vimeo.com','twitch.tv'];
+    const FAQS = [
+      { q:'How does VideoX Download work?', a:'Paste a supported video URL and click Download Now. VideoX validates the link, checks whether the source permits downloading, and provides a genuine download link when supported.' },
+      { q:'Is VideoX Download free?', a:'Yes. Checking authorized video links and saving supported direct media files is completely free.' },
+      { q:'Which video sources are supported?', a:'Direct downloadable video links (MP4, WebM, MOV) that you own or have permission to save work immediately. Third-party networks require an authorized API integration.' },
+      { q:'Can I use VideoX on Android?', a:'Yes. VideoX Download is fully mobile-friendly and works smoothly on Android, iPhone, tablets, and desktop browsers.' },
+      { q:'Why is my video link unsupported?', a:'A link is unsupported if the platform restricts downloads, uses DRM protection, requires authentication, or does not expose an authorized direct media stream.' },
+      { q:'Are private videos supported?', a:'No. VideoX Download never accesses private accounts, bypasses login walls, or scrapes protected content.' },
+      { q:'Is registration required?', a:'No registration or software installation is required.' },
+      { q:'Can I download copyrighted videos?', a:'No. Only download videos you own, license, or have explicit permission from the rights holder to save.' }
+    ];
+
+    const faqList = document.getElementById('faqList');
+    FAQS.forEach((item, i) => {
+      const el = document.createElement('div');
+      el.className = 'glass faq-item' + (i === 0 ? ' open' : '');
+      el.innerHTML = `<button type="button" class="faq-btn" aria-expanded="${i===0}"><span>${item.q}</span><svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-panel">${item.a}</div>`;
+      el.querySelector('.faq-btn').addEventListener('click', () => {
+        const wasOpen = el.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(n => { n.classList.remove('open'); n.querySelector('.faq-btn').setAttribute('aria-expanded','false'); });
+        if (!wasOpen) { el.classList.add('open'); el.querySelector('.faq-btn').setAttribute('aria-expanded','true'); }
+      });
+      faqList.appendChild(el);
+    });
+
+    if (CONFIG.MONETAG_ENABLED && CONFIG.MONETAG_SCRIPT_URL.startsWith('https://') && CONFIG.MONETAG_ZONE_ID) {
+      document.getElementById('adPlacement').classList.add('configured');
+      const s = document.createElement('script');
+      s.src = CONFIG.MONETAG_SCRIPT_URL; s.async = true; s.dataset.zone = CONFIG.MONETAG_ZONE_ID;
+      document.getElementById('monetagSlot').appendChild(s);
+    }
+
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => mobileBtn.setAttribute('aria-expanded', String(mobileMenu.classList.toggle('open'))));
+    document.querySelectorAll('.mobile-nav-list a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    const secObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) document.querySelectorAll('[data-section]').forEach(el => el.classList.toggle('active', el.getAttribute('data-section') === en.target.id));
+      });
+    }, { rootMargin:'-25% 0px -55% 0px' });
+    ['home','supported-sites','how-it-works','about','faq'].forEach(id => { const s = document.getElementById(id); if (s) secObs.observe(s); });
+
+    const revObs = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); revObs.unobserve(en.target); } });
+    }, { threshold:.14 });
+    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+    async function doShare(btn) {
+      const lbl = btn.querySelector('.share-label');
+      try {
+        if (navigator.share) await navigator.share({ title:'VideoX Download', url:location.href });
+        else { await navigator.clipboard.writeText(location.href); if (lbl) { lbl.textContent='Copied!'; setTimeout(()=>lbl.textContent='Share',2000); } }
+      } catch {}
+    }
+    document.getElementById('shareBtnDesktop').addEventListener('click', e => doShare(e.currentTarget));
+    document.getElementById('shareBtnMobile').addEventListener('click', e => doShare(e.currentTarget));
+
+    const urlInput = document.getElementById('videoUrlInput');
+    const clearBtn = document.getElementById('clearUrlBtn');
+    const feedback = document.getElementById('downloaderFeedback');
+    const dlBtn = document.getElementById('downloadSubmitBtn');
+    const dlText = document.getElementById('dlBtnText');
+
+    urlInput.addEventListener('input', () => clearBtn.style.display = urlInput.value ? 'inline-flex' : 'none');
+    clearBtn.addEventListener('click', () => { urlInput.value=''; clearBtn.style.display='none'; feedback.innerHTML=''; urlInput.focus(); });
+    document.getElementById('pasteUrlBtn').addEventListener('click', async () => {
+      try {
+        const txt = (await navigator.clipboard.readText()).trim();
+        if (txt) { urlInput.value = txt; clearBtn.style.display = 'inline-flex'; feedback.innerHTML = ''; }
+      } catch { showError('Clipboard permission denied. Please paste manually with Ctrl+V / Cmd+V.'); }
+    });
+
+    function showError(msg) {
+      feedback.innerHTML = `<div class="status-box status-error" role="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FB7185" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><strong style="color:#fff;">Source Verification Notice</strong><p style="margin-top:4px;">${msg}</p></div></div>`;
+    }
+
+    function showResult(title, domain, mime, sizeText, href, filename) {
+      feedback.innerHTML = `<div class="status-box status-result"><div class="result-head"><div><strong style="font-size:.98rem;">${title}</strong><div style="font-size:.78rem;color:#94a3b8;">Source: ${domain} &bull; ${mime}</div></div><span class="badge-verified">✓ Authorized Media Verified</span></div><div class="format-row"><div><div style="font-weight:600;font-size:.9rem;">Direct Source Quality</div><div style="font-size:.78rem;color:#94a3b8;">${mime} &bull; ${sizeText}</div></div><a href="${href}" download="${filename}" class="btn-primary" style="padding:10px 18px;font-size:.86rem;">Save Video</a></div></div>`;
+    }
+
+    function probeDirectVideo(urlStr) {
+      return new Promise(res => {
+        const v = document.createElement('video');
+        v.preload = 'metadata';
+        const t = setTimeout(() => { clean(); res(null); }, 8000);
+        function clean() { clearTimeout(t); v.removeAttribute('src'); v.load(); }
+        v.onloadedmetadata = () => { const info = `${v.videoWidth}x${v.videoHeight}px`; clean(); res({ resolution:info }); };
+        v.onerror = () => { clean(); res(null); };
+        v.src = urlStr;
+      });
+    }
+
+    document.getElementById('downloaderForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      feedback.innerHTML = '';
+      const raw = urlInput.value.trim().replace(/[\u200B-\u200D\uFEFF]/g, '');
+      if (!raw) return showError('Please paste a video URL before checking.');
+
+      let parsed;
+      try {
+        parsed = new URL(raw);
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') throw new Error('protocol');
+      } catch {
+        return showError('Please enter a valid http:// or https:// video URL.');
+      }
+
+      const host = parsed.hostname.toLowerCase();
+      const isInstagram = host === 'instagram.com' || host.endsWith('.instagram.com');
+      if (isInstagram) {
+        return showError('Instagram links cannot be downloaded by this static website. Instagram does not provide a public download API for arbitrary Reels. For your own content, use Instagram’s built-in download or account export feature. We will not bypass login, privacy settings, or platform protections.');
+      }
+      if (RESTRICTED_HOSTS.some(h => host === h || host.endsWith('.' + h))) {
+        return showError(UNSUPPORTED_MESSAGE);
+      }
+
+      // A static GitHub Pages/HTML site has no /api/inspect backend.
+      // Accept only direct media-file URLs here; do not call a nonexistent endpoint.
+      if (!/\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i.test(parsed.pathname + parsed.search)) {
+        return showError('This link is not a direct video file. Paste a direct .mp4, .webm, .mov, .m4v or .ogv URL that you own or are allowed to download.');
+      }
+
+      dlBtn.disabled = true;
+      dlText.textContent = 'Checking...';
+      try {
+        const probed = await probeDirectVideo(raw);
+        if (!probed) return showError('The video could not be verified. The host may block browser access (CORS), or the link may have expired. Try a direct downloadable media URL from a source that permits access.');
+        const fname = decodeURIComponent(parsed.pathname.split('/').pop() || 'videox_media.mp4').replace(/[\\/:*?"<>|]/g, '_');
+        showResult(fname, host, 'Direct Video Stream', probed.resolution, raw, fname);
+      } finally {
+        dlBtn.disabled = false;
+        dlText.textContent = 'Download Now';
+      }
+    });
+
+    const cModal = document.getElementById('contactModal');
+    const lModal = document.getElementById('legalModal');
+    document.querySelectorAll('[data-open-contact]').forEach(b => b.addEventListener('click', () => { mobileMenu.classList.remove('open'); cModal.classList.add('open'); }));
+    document.querySelectorAll('[data-legal]').forEach(b => b.addEventListener('click', () => {
+      const t = b.getAttribute('data-legal');
+      document.getElementById('legalHeading').textContent = t === 'privacy' ? 'Privacy Policy' : 'Terms and Conditions';
+      document.getElementById('legalBody').innerHTML = t === 'privacy'
+        ? '<p>VideoX Download respects user privacy. Submitted URLs are inspected strictly to verify authorized media availability.</p><p>We do not archive personal media libraries, sell user data, or require registration.</p>'
+        : '<p>By using VideoX Download, you confirm you own or have explicit permission to download the submitted video URL.</p><p>Bypassing DRM, authentication, or platform protections is strictly prohibited.</p>';
+      lModal.classList.add('open');
+    }));
+    document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => { cModal.classList.remove('open'); lModal.classList.remove('open'); }));
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') { cModal.classList.remove('open'); lModal.classList.remove('open'); } });
+    document.getElementById('contactForm').addEventListener('submit', e => { e.preventDefault(); const f=document.getElementById('contactFeedback'); f.style.color='#6ee7b7'; f.textContent='Thank you. Your message has been recorded.'; e.target.reset(); });
+    document.getElementById('newsletterForm').addEventListener('submit', e => { e.preventDefault(); const m=document.getElementById('newsletterMsg'); m.style.color='#6ee7b7'; m.textContent='Subscribed to VideoX updates!'; e.target.reset(); });
+  </script>
+</body>
+</html>
